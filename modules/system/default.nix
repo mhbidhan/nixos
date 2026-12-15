@@ -3,13 +3,15 @@
     ./audio.nix
     ./bluetooth.nix
     ./boot.nix
+    ./dev
     ./hardware.nix
     ./hyprland.nix
-    ./sddm.nix
-    ./network.nix
     ./locale.nix
-    ./users.nix
+    ./network.nix
+    ./nix-ld.nix
+    ./sddm.nix
     ./services.nix
+    ./users.nix
     (import ./home-manager.nix {inherit inputs device;})
   ];
 }
