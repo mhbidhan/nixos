@@ -22,10 +22,24 @@
       export GOBIN=$HOME/go/bin
       export PATH="$PATH:$GOBIN"
       export DOCKER_HOST="unix:///var/run/docker.sock"
-      export ATAC_KEY_BINDINGS="$HOME/.config/atac/key_bindings.toml"
 
-      alias lgit="lazygit"
-      alias ldocker="lazydocker"
+      # Navigation
+      alias ..="cd .."
+      alias ...="cd ../.."
+      alias ....="cd ../../.."
+
+      # eza (ls replacement)
+      alias ls="eza --icons=auto"
+      alias l="eza -lh --icons=auto"
+      alias ll="eza -l --icons=auto"
+      alias la="eza -lah --icons=auto"
+      alias lt="eza --tree --icons=auto"
+
+      # Lazy TUIs
+      alias lg="lazygit"
+      alias ldoc="lazydocker"
+      alias lsql="lazysql"
+      alias lc="lazycurl"
 
       bindkey '^@' autosuggest-accept
 
@@ -36,7 +50,7 @@
   };
 
   home = {
-    packages = with pkgs; [fnm];
+    packages = with pkgs; [eza fnm];
     file.".config/zsh/.p10k.zsh".source = ../configs/p10k.zsh;
   };
 }

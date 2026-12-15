@@ -1,8 +1,8 @@
 {pkgs, ...}: {
   imports = [
-    ./monitors.nix
-    ./keybinds.nix
     ./hypridle.nix
+    ./keybinds.nix
+    ./monitors.nix
     ./rules.nix
   ];
 
@@ -28,11 +28,23 @@
       exec-once = [
         "systemctl --user import-environment"
         "systemctl --user start graphical-session.target"
+        "/run/current-system/sw/libexec/polkit-kde-authentication-agent-1"
+        "hyprpaper"
         "waybar"
         "blueman-applet"
         "nm-applet --indicator"
         "wl-paste --type text --watch cliphist store"
         "wl-paste --type image --watch cliphist store"
+      ];
+
+      env = [
+        "NIXOS_OZONE_WL,1"
+        "MOZ_ENABLE_WAYLAND,1"
+        "QT_QPA_PLATFORM,wayland"
+        "QT_WAYLAND_DISABLE_WINDOWDECORATION,1"
+        "GDK_BACKEND,wayland,x11"
+        "SDL_VIDEODRIVER,wayland"
+        "CLUTTER_BACKEND,wayland"
       ];
 
       general = {

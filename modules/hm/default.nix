@@ -1,13 +1,20 @@
 {...}: {
   imports = [
-    ./fonts.nix
-    ./theme.nix
-    ./shell.nix
-    ./kitty.nix
-    ./hyprland
-    ./waybar.nix
-    ./hyprlock.nix
     ./dunst.nix
+    ./fonts.nix
+    ./git.nix
+    ./hyprland
+    ./hyprlock.nix
+    ./hyprpaper.nix
+    ./kitty.nix
+    ./packages.nix
+    ./rofi.nix
+    ./shell.nix
+    ./theme.nix
+    ./tmux.nix
+    ./waybar.nix
+    ./wlogout.nix
+    ./xdg.nix
   ];
 
   home = {
