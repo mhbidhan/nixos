@@ -1,4 +1,4 @@
-{inputs, device, ...}: {
+{inputs, device, lib, ...}: {
   imports = [
     ./audio.nix
     ./bluetooth.nix
@@ -13,5 +13,7 @@
     ./services.nix
     ./users.nix
     (import ./home-manager.nix {inherit inputs device;})
+  ] ++ lib.optionals (device == "desktop") [
+    ./gaming.nix
   ];
 }
