@@ -6,7 +6,7 @@
       {path = ../configs/.catppuccin.gitconfig;}
     ];
 
-    extraConfig = {
+    settings = {
       core.pager = "delta";
       interactive.diffFilter = "delta --color-only";
       delta = {

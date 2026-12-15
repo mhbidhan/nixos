@@ -1,8 +1,10 @@
 {config, lib, ...}: {
   programs.rofi = {
     enable = true;
-    font = "JetBrainsMono Nerd Font 12";
-    terminal = "kitty";
+    settings = {
+      font = "JetBrainsMono Nerd Font 12";
+      terminal = "kitty";
+    };
 
     theme = let
       m = config.lib.formats.rasi.mkLiteral;
