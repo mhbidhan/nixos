@@ -44,7 +44,7 @@
           orientation = "inherit";
           modules =
             lib.optionals (device == "laptop") ["backlight"]
-            ++ ["network" "pulseaudio" "pulseaudio#microphone"];
+            ++ ["bluetooth" "network" "pulseaudio" "pulseaudio#microphone"];
         };
 
         "group/pill#right2" = {
@@ -56,7 +56,7 @@
 
         "group/pill#right3" = {
           orientation = "inherit";
-          modules = ["custom/power"];
+          modules = ["custom/cliphist" "custom/power"];
         };
 
         # ── Module configs ───────────────────────────────────────────────
@@ -109,7 +109,7 @@
           "format-ethernet" = "󰈀";
           "format-disconnected" = "󰤭";
           "tooltip-format" = "{ifname}: {ipaddr}/{cidr}";
-          "on-click" = "kitty -e nmtui";
+          "on-click" = "nm-connection-editor";
         };
 
         pulseaudio = {
@@ -157,8 +157,24 @@
           ];
         };
 
+        bluetooth = {
+          format = "󰂯";
+          "format-disabled" = "󰂲";
+          "format-connected" = "󰂱 {num_connections}";
+          "on-click" = "blueman-manager";
+          "tooltip-format" = "{controller_alias} {controller_address}";
+          "tooltip-format-connected" = "{controller_alias}\n\n{device_enumerate}";
+          "tooltip-format-enumerate-connected" = "{device_alias}  {device_address}";
+        };
+
         tray = {
           spacing = 8;
+        };
+
+        "custom/cliphist" = {
+          format = "󰅇";
+          "on-click" = "pkill -x rofi || cliphist list | rofi -dmenu | cliphist decode | wl-copy";
+          tooltip = false;
         };
 
         "custom/power" = {
@@ -248,9 +264,13 @@
       #battery.charging { color: @teal;    }
       #battery.warning:not(.charging)  { color: @yellow; }
       #battery.critical:not(.charging) { color: @red;    }
-      #idle-inhibitor.activated { color: @peach; }
-      #custom-power     { color: @red;     }
-      #tray > .passive  { -gtk-icon-effect: dim; }
+      #idle-inhibitor.activated  { color: @peach;   }
+      #bluetooth                 { color: @blue;    }
+      #bluetooth.connected       { color: @teal;    }
+      #bluetooth.disabled        { color: @surface1;}
+      #custom-cliphist           { color: @lavender;}
+      #custom-power              { color: @red;     }
+      #tray > .passive           { -gtk-icon-effect: dim; }
     '';
   };
 }

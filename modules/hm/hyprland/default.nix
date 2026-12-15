@@ -13,6 +13,8 @@
     wl-clipboard
     hyprpicker
     rofi
+    cliphist
+    networkmanagerapplet
   ];
 
   wayland.windowManager.hyprland = {
@@ -27,6 +29,10 @@
         "systemctl --user import-environment"
         "systemctl --user start graphical-session.target"
         "waybar"
+        "blueman-applet"
+        "nm-applet --indicator"
+        "wl-paste --type text --watch cliphist store"
+        "wl-paste --type image --watch cliphist store"
       ];
 
       general = {

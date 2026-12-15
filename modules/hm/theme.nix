@@ -41,6 +41,10 @@
     x11.enable = true;
   };
 
+  home.packages = with pkgs; [
+    nwg-look  # GTK theme GUI
+  ];
+
   # Keep GTK4 using same theme as GTK3 (silence HM warning)
   gtk.gtk4.theme = config.gtk.theme;
 

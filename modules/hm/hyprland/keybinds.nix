@@ -36,6 +36,9 @@
       "$mainMod, A,          exec, pkill -x rofi || rofi -show drun"
       "$mainMod, TAB,        exec, pkill -x rofi || rofi -show window"
 
+      # ── Clipboard ──────────────────────────────────────────────────────
+      "$mainMod, V,          exec, pkill -x rofi || cliphist list | rofi -dmenu | cliphist decode | wl-copy"
+
       # ── Screenshots ────────────────────────────────────────────────────
       "$mainMod, P,          exec, grimblast copy area"
       "$mainMod CTRL, P,     exec, grimblast --freeze copy area"
