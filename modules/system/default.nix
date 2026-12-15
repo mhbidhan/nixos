@@ -1,5 +1,7 @@
 {inputs, device, ...}: {
   imports = [
+    ./audio.nix
+    ./bluetooth.nix
     ./boot.nix
     ./hardware.nix
     ./hyprland.nix
