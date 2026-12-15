@@ -12,6 +12,11 @@
     nixos-hardware.url = "github:nixos/nixos-hardware/master";
 
     neovim-flake.url = "github:mhbidhan/neovim-flake";
+
+    catppuccin-wallpapers = {
+      url = "github:catppuccin/wallpapers";
+      flake = false;
+    };
   };
 
   outputs = {
