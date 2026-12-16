@@ -1,6 +1,13 @@
 {pkgs, ...}: {
   services.caddy.enable = true;
 
+  environment.etc."caddy/Caddyfile".text = ''
+    # Caddyfile - add your sites here
+    :8080 {
+      respond "Caddy is running"
+    }
+  '';
+
   systemd.services.caddy.serviceConfig = {
     ExecStart = [
       ""
