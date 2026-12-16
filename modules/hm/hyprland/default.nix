@@ -162,6 +162,9 @@
       hl.bind("Print", hl.dsp.exec_cmd("grimblast copy output"))
       hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -an"))
 
+      -- Wallpaper
+      hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("wallpaper-switch"))
+
       -- Audio
       hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
       hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))

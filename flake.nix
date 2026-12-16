@@ -15,6 +15,11 @@
     };
 
     neovim-flake.url = "github:mhbidhan/neovim-flake";
+
+    catppuccin-wallpapers = {
+      url = "github:zhichaoh/catppuccin-wallpapers";
+      flake = false;
+    };
   };
 
   outputs = {
