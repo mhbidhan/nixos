@@ -1,4 +1,5 @@
-{...}: {
+{pkgs, ...}: {
+  environment.systemPackages = [ pkgs.brightnessctl ];
   hardware.cpu.intel.updateMicrocode = true;
 
   services = {
@@ -15,6 +16,4 @@
 
     libinput.enable = true;
   };
-
-  programs.light.enable = true;
 }
