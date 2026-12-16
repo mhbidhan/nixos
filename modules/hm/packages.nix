@@ -51,8 +51,11 @@
     vi-mongo
 
     # ── System / network tools ────────────────────────────────────────────
+    bat
+    btop
     cloudflare-warp
     dnsutils
+    fastfetch
     htop
     ookla-speedtest
     openssl
