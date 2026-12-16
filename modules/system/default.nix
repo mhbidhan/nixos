@@ -11,6 +11,7 @@
     ./nix-ld.nix
     ./sddm.nix
     ./services.nix
+    ./ssh.nix
     ./users.nix
     (import ./home-manager.nix {inherit inputs device;})
   ] ++ lib.optionals (device == "desktop") [

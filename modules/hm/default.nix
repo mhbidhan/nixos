@@ -10,6 +10,7 @@
     ./packages.nix
     ./rofi.nix
     ./shell.nix
+    ./ssh.nix
     ./theme.nix
     ./tmux.nix
     ./waybar.nix
