@@ -1,7 +1,6 @@
 {
   pkgs,
   device,
-  lib,
   ...
 }: {
   imports = [
@@ -33,7 +32,7 @@
           hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "1920x0", scale = 1, transform = 1 })
         ''
         else ''
-          hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+          hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.25 })
         '';
     in ''
       -- Monitors
@@ -64,8 +63,8 @@
           gaps_out = 10,
           border_size = 2,
           layout = "dwindle",
-          ["col.active_border"] = { colors = { "rgba(89b4faee)", "rgba(cba6f7ee)" }, angle = 45 },
-          ["col.inactive_border"] = "rgba(313244aa)",
+          ["col.active_border"] = { colors = { "rgba(ca9ee6ff)", "rgba(f2d5cfff)" }, angle = 45 },
+          ["col.inactive_border"] = { colors = { "rgba(b4befecc)", "rgba(6c7086cc)" }, angle = 45 },
         },
         decoration = {
           rounding = 10,
@@ -88,7 +87,7 @@
           follow_mouse = 1,
           sensitivity = 0,
           touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
           },
         },
         misc = {
@@ -147,7 +146,7 @@
 
       -- Apps
       hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
-      hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
+      hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("xdg-open https://"))
 
       -- Rofi
       hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("pkill -x rofi || rofi -show drun"))
@@ -200,6 +199,13 @@
       -- Brightness (lock-screen safe)
       hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 5%+"), { locked = true, repeating = true })
       hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"), { locked = true, repeating = true })
+
+      -- Gestures (3-finger swipe to change workspace)
+      hl.gesture({
+        fingers = 3,
+        direction = "horizontal",
+        action = "workspace",
+      })
     '';
   };
 }
