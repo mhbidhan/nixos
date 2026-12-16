@@ -52,7 +52,6 @@
       hl.exec_cmd("systemctl --user import-environment")
       hl.exec_cmd("systemctl --user start graphical-session.target")
       hl.exec_cmd("/run/current-system/sw/libexec/polkit-kde-authentication-agent-1")
-      hl.exec_cmd("hyprpaper")
       hl.exec_cmd("blueman-applet")
       hl.exec_cmd("nm-applet --indicator")
       hl.exec_cmd("wl-paste --type text --watch cliphist store")
