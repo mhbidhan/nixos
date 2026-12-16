@@ -1,6 +1,6 @@
 {inputs, device, ...}: {
   imports = [
-    ./hardware-configuration.nix
+    (if device == "desktop" then ./hardware-configuration.nix else ./hardware-configuration-laptop.nix)
     ./modules/system
   ];
 
