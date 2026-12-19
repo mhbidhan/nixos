@@ -1,19 +1,23 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   wallpaperDir = builtins.path {
     path = ../wallpapers;
     name = "wallpapers";
   };
 
-  wallpaperFiles =
-    builtins.sort (a: b: a < b) (
-      builtins.attrNames (
-        builtins.filterAttrs
-        (name: type:
-          type == "regular"
-          && builtins.match ".*\\.(png|jpg|jpeg|webp)$" name != null)
-        (builtins.readDir ../wallpapers)
-      )
-    );
+  wallpaperFiles = builtins.sort (a: b: a < b) (
+    builtins.attrNames (
+      lib.filterAttrs
+      (name: type:
+        type
+        == "regular"
+        && builtins.match ".*\\.(png|jpg|jpeg|webp)$" name != null)
+      (builtins.readDir ../wallpapers)
+    )
+  );
 
   wallpapers = map (f: "${wallpaperDir}/${f}") wallpaperFiles;
 
@@ -71,6 +75,9 @@
     fi
 
     notify-send -t 2000 "Wallpaper" "$(basename "$NEW_WALLPAPER")"
+
+    # Sync SDDM wallpaper
+    sudo sddm-wallpaper-sync 2>/dev/null || true
   '';
 in {
   home.packages = [wallpaperSwitcher wallpaperRestore];
